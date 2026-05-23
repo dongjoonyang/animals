@@ -154,19 +154,17 @@ function showLoading() {
 }
 
 function calculateResult() {
-  let topAnimal = null;
-  let topScore = -1;
-  Object.keys(scores).forEach(animal => {
-    if (scores[animal] > topScore) {
-      topScore = scores[animal];
-      topAnimal = animal;
-    }
-  });
-  return ANIMALS[topAnimal];
+  const keys = Object.keys(scores);
+  if (keys.length === 0) return null;
+  let topScore = Math.max(...keys.map(k => scores[k]));
+  const tied = keys.filter(k => scores[k] === topScore);
+  const winner = tied[Math.floor(Math.random() * tied.length)];
+  return ANIMALS[winner];
 }
 
 function showResult() {
   const animal = calculateResult();
+  if (!animal) return;
   document.getElementById('result-emoji').textContent = animal.emoji;
   document.getElementById('result-name').textContent = animal.name;
   document.getElementById('result-slogan').textContent = animal.slogan;
@@ -187,6 +185,7 @@ function showResult() {
 }
 
 document.getElementById('retry-btn').addEventListener('click', () => {
+  document.getElementById('result-screen').style.background = '';
   showScreen('start-screen');
 });
 
