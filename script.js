@@ -181,9 +181,11 @@ function showResult() {
   });
 
   document.getElementById('result-match').innerHTML = `잘 맞는 동물: <strong>${animal.match}</strong>`;
-  document.getElementById('result-screen').style.background = animal.bg;
 
   showScreen('result-screen');
+  requestAnimationFrame(() => {
+    document.getElementById('result-screen').style.background = animal.bg;
+  });
 }
 
 document.getElementById('retry-btn').addEventListener('click', () => {
