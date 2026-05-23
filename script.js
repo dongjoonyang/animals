@@ -281,14 +281,14 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-document.getElementById('share-btn').addEventListener('click', () => {
-  if (!currentAnimal) return;
+const shareBtn = document.getElementById('share-btn');
+shareBtn.addEventListener('click', () => {
+  if (!currentAnimal || shareBtn.disabled) return;
+  shareBtn.disabled = true;
   generateShareCard(currentAnimal);
-  const canvas = document.getElementById('share-canvas');
   const link = document.createElement('a');
   link.download = `${currentAnimal.name}_캐릭터카드.png`;
-  link.href = canvas.toDataURL('image/png');
-  document.body.appendChild(link);
+  link.href = document.getElementById('share-canvas').toDataURL('image/png');
   link.click();
-  document.body.removeChild(link);
+  shareBtn.disabled = false;
 });
