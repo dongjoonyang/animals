@@ -139,8 +139,19 @@ h1 { font-size: 28px; font-weight: 900; color: #333; margin-bottom: 8px; }
   font-size: 13px;
   font-weight: 700;
 }
+#result-screen { transition: background 0.5s ease; }
 .result-match { font-size: 14px; color: #aaa; margin-bottom: 28px; }
 .result-match strong { color: #555; }
 .result-buttons { display: flex; flex-direction: column; gap: 12px; }
 .result-buttons .btn-primary,
 .result-buttons .btn-secondary { width: 100%; }
+
+@media (max-width: 480px) {
+  .card { padding: 28px 20px; border-radius: 20px; }
+  h1 { font-size: 24px; }
+  .title-emoji { font-size: 56px; }
+  .question-text { font-size: 18px; }
+  .result-emoji { font-size: 72px; }
+  .result-name { font-size: 26px; }
+  .btn-primary { padding: 14px 32px; font-size: 16px; }
+}
