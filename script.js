@@ -197,3 +197,93 @@ function startQuiz() {
 }
 
 document.getElementById('start-btn').addEventListener('click', startQuiz);
+
+function generateShareCard(animal) {
+  const canvas = document.getElementById('share-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 600, H = 800;
+
+  // 배경
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, animal.bg);
+  grad.addColorStop(1, '#ffffff');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 흰 카드 영역
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  roundRect(ctx, 40, 60, W - 80, H - 120, 40);
+  ctx.fill();
+
+  // 상단 타이틀
+  ctx.fillStyle = '#cccccc';
+  ctx.font = '700 26px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🎰 동물 캐릭터 자판기', W / 2, 140);
+
+  // 동물 이모지
+  ctx.font = '160px serif';
+  ctx.fillText(animal.emoji, W / 2, 330);
+
+  // 동물 이름
+  ctx.fillStyle = '#333333';
+  ctx.font = '900 56px sans-serif';
+  ctx.fillText(animal.name, W / 2, 420);
+
+  // 슬로건
+  ctx.fillStyle = '#FF8FAB';
+  ctx.font = '700 26px sans-serif';
+  ctx.fillText(animal.slogan, W / 2, 470);
+
+  // 태그 (3개)
+  const tags = animal.tags.slice(0, 3);
+  ctx.font = '700 22px sans-serif';
+  const tagWidths = tags.map(t => ctx.measureText(t).width + 32);
+  const totalTagW = tagWidths.reduce((a, b) => a + b, 0) + (tags.length - 1) * 12;
+  let tagX = (W - totalTagW) / 2;
+  const tagY = 540;
+  tags.forEach((tag, i) => {
+    const tw = tagWidths[i];
+    ctx.fillStyle = '#FFF0F8';
+    roundRect(ctx, tagX, tagY - 28, tw, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = '#FF8FAB';
+    ctx.fillText(tag, tagX + tw / 2, tagY + 6);
+    tagX += tw + 12;
+  });
+
+  // 한 줄 문구
+  ctx.fillStyle = '#aaaaaa';
+  ctx.font = '500 22px sans-serif';
+  ctx.fillText(`나는 ${animal.emoji} ${animal.name} 타입!`, W / 2, 640);
+
+  // 워터마크
+  ctx.fillStyle = '#dddddd';
+  ctx.font = '400 18px sans-serif';
+  ctx.fillText('동물 캐릭터 자판기', W / 2, H - 60);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+document.getElementById('share-btn').addEventListener('click', () => {
+  const animal = calculateResult();
+  if (!animal) return;
+  generateShareCard(animal);
+  const canvas = document.getElementById('share-canvas');
+  const link = document.createElement('a');
+  link.download = `${animal.name}_캐릭터카드.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});

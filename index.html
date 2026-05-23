@@ -64,6 +64,13 @@
     </div>
   </section>
 
+  <script>
+    if (!document.createElement('canvas').getContext) {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('share-btn').style.display = 'none';
+      });
+    }
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
