@@ -148,7 +148,47 @@ function handleAnswer(optionScores) {
   }
 }
 
-function showLoading() { /* replaced in Task 5 */ }
+function showLoading() {
+  showScreen('loading-screen');
+  setTimeout(showResult, 1800);
+}
+
+function calculateResult() {
+  let topAnimal = null;
+  let topScore = -1;
+  Object.keys(scores).forEach(animal => {
+    if (scores[animal] > topScore) {
+      topScore = scores[animal];
+      topAnimal = animal;
+    }
+  });
+  return ANIMALS[topAnimal];
+}
+
+function showResult() {
+  const animal = calculateResult();
+  document.getElementById('result-emoji').textContent = animal.emoji;
+  document.getElementById('result-name').textContent = animal.name;
+  document.getElementById('result-slogan').textContent = animal.slogan;
+  document.getElementById('result-desc').textContent = animal.desc;
+
+  const tagsEl = document.getElementById('result-tags');
+  tagsEl.innerHTML = '';
+  animal.tags.forEach(tag => {
+    const span = document.createElement('span');
+    span.textContent = tag;
+    tagsEl.appendChild(span);
+  });
+
+  document.getElementById('result-match').innerHTML = `잘 맞는 동물: <strong>${animal.match}</strong>`;
+  document.getElementById('result-screen').style.background = animal.bg;
+
+  showScreen('result-screen');
+}
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  showScreen('start-screen');
+});
 
 function startQuiz() {
   resetScores();
