@@ -102,3 +102,56 @@ const QUESTIONS = [
     ],
   },
 ];
+
+// --- 상태 ---
+let currentIndex = 0;
+let scores = {};
+
+function resetScores() {
+  scores = {};
+  Object.keys(ANIMALS).forEach(k => { scores[k] = 0; });
+}
+
+// --- 화면 전환 ---
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showQuestion(index) {
+  const q = QUESTIONS[index];
+  document.getElementById('progress-text').textContent = `${index + 1} / ${QUESTIONS.length}`;
+  document.getElementById('progress-fill').style.width = `${((index + 1) / QUESTIONS.length) * 100}%`;
+  document.getElementById('question-text').textContent = q.text;
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt.label;
+    btn.addEventListener('click', () => handleAnswer(opt.scores));
+    wrap.appendChild(btn);
+  });
+}
+
+function handleAnswer(optionScores) {
+  Object.entries(optionScores).forEach(([animal, pts]) => {
+    scores[animal] += pts;
+  });
+  currentIndex++;
+  if (currentIndex < QUESTIONS.length) {
+    showQuestion(currentIndex);
+  } else {
+    showLoading();
+  }
+}
+
+function startQuiz() {
+  resetScores();
+  currentIndex = 0;
+  showScreen('question-screen');
+  showQuestion(0);
+}
+
+document.getElementById('start-btn').addEventListener('click', startQuiz);
