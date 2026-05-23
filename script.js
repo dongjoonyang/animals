@@ -106,6 +106,7 @@ const QUESTIONS = [
 // --- 상태 ---
 let currentIndex = 0;
 let scores = {};
+let currentAnimal = null;
 
 function resetScores() {
   scores = {};
@@ -163,7 +164,8 @@ function calculateResult() {
 }
 
 function showResult() {
-  const animal = calculateResult();
+  currentAnimal = calculateResult();
+  const animal = currentAnimal;
   if (!animal) return;
   document.getElementById('result-emoji').textContent = animal.emoji;
   document.getElementById('result-name').textContent = animal.name;
@@ -278,12 +280,13 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 document.getElementById('share-btn').addEventListener('click', () => {
-  const animal = calculateResult();
-  if (!animal) return;
-  generateShareCard(animal);
+  if (!currentAnimal) return;
+  generateShareCard(currentAnimal);
   const canvas = document.getElementById('share-canvas');
   const link = document.createElement('a');
-  link.download = `${animal.name}_캐릭터카드.png`;
+  link.download = `${currentAnimal.name}_캐릭터카드.png`;
   link.href = canvas.toDataURL('image/png');
+  document.body.appendChild(link);
   link.click();
+  document.body.removeChild(link);
 });
