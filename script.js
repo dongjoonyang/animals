@@ -136,6 +136,7 @@ function showQuestion(index) {
 }
 
 function handleAnswer(optionScores) {
+  document.querySelectorAll('.option-btn').forEach(b => { b.disabled = true; });
   Object.entries(optionScores).forEach(([animal, pts]) => {
     scores[animal] += pts;
   });
@@ -146,6 +147,8 @@ function handleAnswer(optionScores) {
     showLoading();
   }
 }
+
+function showLoading() { /* replaced in Task 5 */ }
 
 function startQuiz() {
   resetScores();
