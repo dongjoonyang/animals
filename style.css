@@ -75,7 +75,7 @@ h1 { font-size: 28px; font-weight: 900; color: #333; margin-bottom: 8px; }
   background: linear-gradient(90deg, #FF8FAB, #FFBE0B);
   border-radius: 8px;
   transition: width 0.4s ease;
-  width: 10%;
+  width: 0%;
 }
 
 /* 질문 텍스트 */
@@ -142,3 +142,5 @@ h1 { font-size: 28px; font-weight: 900; color: #333; margin-bottom: 8px; }
 .result-match { font-size: 14px; color: #aaa; margin-bottom: 28px; }
 .result-match strong { color: #555; }
 .result-buttons { display: flex; flex-direction: column; gap: 12px; }
+.result-buttons .btn-primary,
+.result-buttons .btn-secondary { width: 100%; }
