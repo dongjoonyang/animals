@@ -14,7 +14,7 @@ const QUESTIONS = [
   {
     text: '주말에 뭐 하고 싶어?',
     options: [
-      { label: '집에서 혼자 쉰다',    scores: { cat: 2, wolf: 2 } },
+      { label: '집에서 혼자 쉰다',    scores: { cat: 2, koala: 2 } },
       { label: '친구들이랑 논다',      scores: { dog: 2, otter: 2 } },
       { label: '취미 활동을 즐긴다',   scores: { fox: 2, rabbit: 2 } },
       { label: '어딘가 여행을 간다',   scores: { lion: 2, bear: 2 } },
@@ -43,7 +43,7 @@ const QUESTIONS = [
     options: [
       { label: '먼저 말을 건다',      scores: { otter: 2, dog: 2 } },
       { label: '관찰하다 천천히 친해진다', scores: { fox: 2, cat: 2 } },
-      { label: '따뜻하게 맞아준다',   scores: { bear: 2, rabbit: 2 } },
+      { label: '따뜻하게 맞아준다',   scores: { bear: 2, koala: 2 } },
       { label: '존재감으로 압도한다', scores: { lion: 2, wolf: 2 } },
     ],
   },
